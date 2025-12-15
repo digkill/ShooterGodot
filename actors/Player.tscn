@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://dx0fbmby61kvw"]
+
+[ext_resource type="Script" uid="uid://dr8fllh1p0hh0" path="res://scripts/player.gd" id="1_5x5vk"]
+[ext_resource type="Script" uid="uid://50beapg8j1jw" path="res://scripts/weapons/hitscan_weapon.gd" id="2_idy5h"]
+[ext_resource type="Script" uid="uid://d2b56rhutro57" path="res://scripts/health.gd" id="3_s1a0v"]
+[ext_resource type="Script" uid="uid://rj74j2qf0lh6" path="res://scripts/weapons/weapon_animations.gd" id="4_weapon_anim"]
+[ext_resource type="PackedScene" uid="uid://0s0stest7msh" path="res://assets/models/guns/fps_saiga_animations.glb" id="5_hands_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w3s7h"]
+radius = 0.45
+height = 1.25
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh3D_wx0ir"]
+radius = 0.45
+height = 1.25
+radial_segments = 16
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_5x5vk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
+shape = SubResource("CapsuleShape3D_w3s7h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh3D_wx0ir")
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.09, -0.12)
+current = true
+fov = 52.0
+
+[node name="WeaponSocket" type="Node3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.4, -0.2)
+
+[node name="Muzzle" type="Marker3D" parent="Pivot/WeaponSocket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.05, -0.45)
+
+[node name="HitscanWeapon" type="Node3D" parent="Pivot/WeaponSocket"]
+script = ExtResource("2_idy5h")
+fire_rate = 9.0
+damage = 32.0
+spread_degrees = 1.5
+recoil = Vector2(1, 0.35)
+
+[node name="WeaponModel" parent="Pivot/WeaponSocket" instance=ExtResource("5_hands_model")]
+
+[node name="WeaponAnimations" type="Node3D" parent="Pivot/WeaponSocket"]
+script = ExtResource("4_weapon_anim")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_s1a0v")

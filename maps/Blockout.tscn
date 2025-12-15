@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://actors/TargetDummy.tscn" id="1_40aih"]
+
+[sub_resource type="BoxMesh" id="BoxMesh3D_floor"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh3D_cover_a"]
+size = Vector3(6, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cover_a"]
+size = Vector3(6, 3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh3D_cover_b"]
+size = Vector3(4, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cover_b"]
+size = Vector3(4, 3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh3D_block"]
+size = Vector3(10, 6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block"]
+size = Vector3(10, 6, 2)
+
+[node name="Blockout" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh3D_floor")
+surface_material_override/0 = null
+
+[node name="CoverA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverA"]
+shape = SubResource("BoxShape3D_cover_a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CoverA"]
+mesh = SubResource("BoxMesh3D_cover_a")
+
+[node name="CoverB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, 6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverB"]
+shape = SubResource("BoxShape3D_cover_b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CoverB"]
+mesh = SubResource("BoxMesh3D_cover_b")
+
+[node name="HighBlock" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HighBlock"]
+shape = SubResource("BoxShape3D_block")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HighBlock"]
+mesh = SubResource("BoxMesh3D_block")
+
+[node name="TargetDummy" parent="." instance=ExtResource("1_40aih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)

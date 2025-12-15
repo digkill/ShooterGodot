@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_vx8tx"]
+[ext_resource type="PackedScene" path="res://actors/Player.tscn" id="2_0ehga"]
+[ext_resource type="PackedScene" path="res://maps/Blockout.tscn" id="3_ovv5e"]
+[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="4_gvfo6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_korja"]
+sky_horizon_color = Color(0.6, 0.7, 0.85, 1)
+sky_energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_6ikn3"]
+sky_material = SubResource("ProceduralSkyMaterial_korja")
+
+[sub_resource type="Environment" id="Environment_iy61c"]
+background_mode = 2
+sky = SubResource("Sky_6ikn3")
+glow_enabled = false
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_vx8tx")
+player_scene = ExtResource("2_0ehga")
+map_scene = ExtResource("3_ovv5e")
+hud_scene = ExtResource("4_gvfo6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.4991, 0.498185, -0.709197, 0, 0.817601, 0.575788, 0.866546, 0.290669, -0.405023, 0, 20, 0)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_iy61c")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 8)

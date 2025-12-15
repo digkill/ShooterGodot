@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/target_dummy.gd" id="1_tdz7n"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_ksbdw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh3D_dummy"]
+radius = 0.4
+height = 1.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dummy"]
+radius = 0.4
+height = 1.4
+
+[node name="TargetDummy" type="StaticBody3D"]
+script = ExtResource("1_tdz7n")
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_dummy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh3D_dummy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+cast_shadow = 1
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_ksbdw")
+max_health = 75.0
